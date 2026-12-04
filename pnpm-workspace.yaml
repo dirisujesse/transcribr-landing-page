@@ -11,3 +11,10 @@ allowBuilds:
   '@tailwindcss/oxide': true
   esbuild: true
   protobufjs: true
+
+# Security floors for transitive packages whose parents pin a vulnerable range.
+# @firebase/firestore asks for ~1.9.0, which stays below the fix in 1.13.6. The
+# site only loads firebase/app and firebase/analytics in the browser, so this
+# Node-only package is never run, but the override clears the audit.
+overrides:
+  '@grpc/grpc-js@1': ^1.13.6
