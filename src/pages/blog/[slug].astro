@@ -18,7 +18,7 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
   year: "numeric",
 });
 
-const url = new URL(`/blog/${post.id}`, Astro.site).href;
+const url = new URL(`/blog/${post.id}/`, Astro.site).href;
 
 const schema = {
   "@type": "BlogPosting",
@@ -39,13 +39,14 @@ const schema = {
   title={`${post.data.title} — Transcribr`}
   description={post.data.description}
   locale="en"
-  canonicalPath={`/blog/${post.id}`}
+  canonicalPath={`/blog/${post.id}/`}
+  alternates={false}
   schema={schema}
 >
   <main class="pt-28 pb-20 md:pt-32">
     <article class="mx-auto max-w-3xl px-6">
       <header class="mb-10">
-        <a href="/blog" class="text-sm font-medium text-primary hover:underline">
+        <a href="/blog/" class="text-sm font-medium text-primary hover:underline">
           &larr; All posts
         </a>
         <h1

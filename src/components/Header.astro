@@ -15,11 +15,11 @@ const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 
 const nav = [
   {
-    href: localizeHref("/convert", { locale: currentLocale }),
+    href: localizeHref("/convert/", { locale: currentLocale }),
     label: m.nav_converter(),
   },
   {
-    href: localizeHref("/features", { locale: currentLocale }),
+    href: localizeHref("/features/", { locale: currentLocale }),
     label: m.nav_features(),
   },
   {
@@ -27,12 +27,12 @@ const nav = [
     label: m.nav_pricing(),
   },
   {
-    href: localizeHref("/about", { locale: currentLocale }),
+    href: localizeHref("/about/", { locale: currentLocale }),
     label: m.nav_about(),
   },
-  { href: localizeHref("/faq", { locale: currentLocale }), label: m.nav_faq() },
+  { href: localizeHref("/faq/", { locale: currentLocale }), label: m.nav_faq() },
   // Absolute: the blog is English-only and sits outside the locale prefixes.
-  { href: "/blog", label: m.nav_blog() },
+  { href: "/blog/", label: m.nav_blog() },
 ];
 
 function isActive(href: string) {

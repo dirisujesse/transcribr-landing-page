@@ -1,8 +1,13 @@
 ---
 import { m } from "../paraglide/messages.js";
-import { localizeHref } from "../paraglide/runtime.js";
+import { localizeHref, getLocale, baseLocale } from "../paraglide/runtime.js";
 
 const year = new Date().getFullYear();
+
+// The app's free browser tools are its only indexable pages, and nothing on
+// this site linked to them. The app prefixes every locale but the base one.
+const locale = getLocale();
+const toolsHref = `https://app.transcribr.org${locale === baseLocale ? "" : `/${locale}`}/tools`;
 ---
 
 <footer class="bg-foreground py-16 text-background">
@@ -30,16 +35,23 @@ const year = new Date().getFullYear();
           <ul class="space-y-3 text-background/70">
             <li>
               <a
-                href={localizeHref("/features", { locale: undefined })}
+                href={localizeHref("/features/", { locale: undefined })}
                 class="transition-colors hover:text-background"
                 >{m.footer_features()}</a
               >
             </li>
             <li>
               <a
-                href="/#pricing"
+                href={localizeHref("/#pricing", { locale: undefined })}
                 class="transition-colors hover:text-background"
                 >{m.footer_pricing()}</a
+              >
+            </li>
+            <li>
+              <a
+                href={toolsHref}
+                class="transition-colors hover:text-background"
+                >{m.footer_free_tools()}</a
               >
             </li>
             <li>
@@ -59,7 +71,7 @@ const year = new Date().getFullYear();
           <ul class="space-y-3 text-background/70">
             <li>
               <a
-                href={localizeHref("/about", { locale: undefined })}
+                href={localizeHref("/about/", { locale: undefined })}
                 class="transition-colors hover:text-background"
                 >{m.footer_about()}</a
               >
@@ -67,20 +79,20 @@ const year = new Date().getFullYear();
             <li>
               {/* Not localised: posts are written in English and live at /blog
                   rather than under a locale prefix, so the link is absolute. */}
-              <a href="/blog" class="transition-colors hover:text-background"
+              <a href="/blog/" class="transition-colors hover:text-background"
                 >{m.footer_blog()}</a
               >
             </li>
             <li>
               <a
-                href={localizeHref("/faq", { locale: undefined })}
+                href={localizeHref("/faq/", { locale: undefined })}
                 class="transition-colors hover:text-background"
                 >{m.footer_faq()}</a
               >
             </li>
             <li>
               <a
-                href={localizeHref("/support", { locale: undefined })}
+                href={localizeHref("/support/", { locale: undefined })}
                 class="transition-colors hover:text-background"
                 >{m.footer_support()}</a
               >
@@ -95,14 +107,14 @@ const year = new Date().getFullYear();
           <ul class="space-y-3 text-background/70">
             <li>
               <a
-                href={localizeHref("/privacy-policy", { locale: undefined })}
+                href={localizeHref("/privacy-policy/", { locale: undefined })}
                 class="transition-colors hover:text-background"
                 >{m.footer_privacy_policy()}</a
               >
             </li>
             <li>
               <a
-                href={localizeHref("/terms-of-use", { locale: undefined })}
+                href={localizeHref("/terms-of-use/", { locale: undefined })}
                 class="transition-colors hover:text-background"
                 >{m.footer_terms_of_use()}</a
               >
@@ -119,12 +131,12 @@ const year = new Date().getFullYear();
         </div>
         <div class="flex items-center gap-6 text-sm text-background/70">
           <a
-            href={localizeHref("/privacy-policy", { locale: undefined })}
+            href={localizeHref("/privacy-policy/", { locale: undefined })}
             class="transition-colors hover:text-background"
             >{m.footer_privacy()}</a
           >
           <a
-            href={localizeHref("/terms-of-use", { locale: undefined })}
+            href={localizeHref("/terms-of-use/", { locale: undefined })}
             class="transition-colors hover:text-background"
             >{m.footer_terms()}</a
           >

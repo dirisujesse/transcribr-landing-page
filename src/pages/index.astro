@@ -10,8 +10,14 @@ import Pricing from "../components/Pricing.astro";
 import CTABand from "../components/CTABand.astro";
 ---
 
+{/*
+  The bare domain is the URL people link to, so it must not be noindex: that
+  told Google to drop the page every backlink points at. It shows the English
+  homepage, so its canonical is /en/ and Google folds it into that page, while
+  this script still sends visitors to their own language.
+*/}
 <Layout title={m.seo_home_title()}
-	description={m.seo_home_description()} locale="en" canonicalPath="/en/" robots="noindex, follow">
+	description={m.seo_home_description()} locale="en" canonicalPath="/en/">
   <main>
     <Hero />
     <ConverterDemo />
@@ -34,6 +40,6 @@ import CTABand from "../components/CTABand.astro";
       .find(function (l) {
         return supported.indexOf(l) !== -1;
       });
-    window.location.replace(match ? "/" + match : "/en");
+    window.location.replace("/" + (match || "en") + "/");
   })();
 </script>
