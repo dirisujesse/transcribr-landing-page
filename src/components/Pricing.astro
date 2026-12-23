@@ -414,5 +414,27 @@ const plans = [
         </div>
       </div>
     </div>
+
+    <!--
+      Not on sale yet, so there is no price and no button. Do not promise a
+      level of accuracy here: the terms say transcripts are not guaranteed to
+      be error-free.
+    -->
+    <div
+      class="mx-auto mt-14 max-w-5xl rounded-3xl border border-dashed border-border bg-background p-8 md:p-10"
+      data-animate
+    >
+      <p
+        class="mb-3 inline-block rounded-full border border-border px-3 py-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+      >
+        {m.pricing_human_badge()}
+      </p>
+      <h3 class="text-2xl font-bold tracking-tight text-foreground">
+        {m.pricing_human_heading()}
+      </h3>
+      <p class="mt-3 max-w-2xl text-muted-foreground">
+        {m.pricing_human_subtext()}
+      </p>
+    </div>
   </div>
 </section>
