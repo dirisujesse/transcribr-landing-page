@@ -7,7 +7,12 @@ import MockPlayback from "./mocks/MockPlayback.astro";
 import MockExport from "./mocks/MockExport.astro";
 import MockProcessing from "./mocks/MockProcessing.astro";
 import CTABand from "./CTABand.astro";
+import PageHeader from "./PageHeader.astro";
 
+/*
+ * Only sections an illustration really depicts carry one. The rest are text
+ * panels: a picture of the export sheet next to "Backup" explains nothing.
+ */
 const features = [
   {
     id: "tiers",
@@ -20,7 +25,6 @@ const features = [
       m.features_tiers_point3(),
     ],
     visual: "tiers" as const,
-    reverse: false,
   },
   {
     id: "processing",
@@ -33,7 +37,6 @@ const features = [
       m.features_processing_point3(),
     ],
     visual: "processing" as const,
-    reverse: true,
   },
   {
     id: "summarisation",
@@ -46,8 +49,7 @@ const features = [
       m.features_summarisation_point3(),
       m.features_summarisation_point4(),
     ],
-    visual: "speakers" as const,
-    reverse: false,
+    visual: null,
   },
   {
     id: "playback",
@@ -61,7 +63,6 @@ const features = [
       m.features_playback_point4(),
     ],
     visual: "playback" as const,
-    reverse: true,
   },
   {
     id: "speakers",
@@ -75,7 +76,6 @@ const features = [
       m.features_speakers_point4(),
     ],
     visual: "speakers" as const,
-    reverse: false,
   },
   {
     id: "regeneration",
@@ -87,8 +87,7 @@ const features = [
       m.features_regeneration_point2(),
       m.features_regeneration_point3(),
     ],
-    visual: "tiers" as const,
-    reverse: true,
+    visual: null,
   },
   {
     id: "export",
@@ -102,7 +101,6 @@ const features = [
       m.features_export_point4(),
     ],
     visual: "export" as const,
-    reverse: false,
   },
   {
     id: "converter",
@@ -119,8 +117,7 @@ const features = [
       m.features_converter_point7(),
       m.features_converter_point8(),
     ],
-    visual: "export" as const,
-    reverse: true,
+    visual: null,
   },
   {
     id: "livenotes",
@@ -138,8 +135,7 @@ const features = [
       m.features_livenotes_point8(),
       m.features_livenotes_point9(),
     ],
-    visual: "processing" as const,
-    reverse: false,
+    visual: null,
   },
   {
     /*
@@ -157,8 +153,7 @@ const features = [
       m.features_backup_point3(),
       m.features_backup_point4(),
     ],
-    visual: "export" as const,
-    reverse: true,
+    visual: null,
   },
   {
     id: "private-studio",
@@ -177,8 +172,7 @@ const features = [
       m.features_studio_point9(),
       m.features_studio_point10(),
     ],
-    visual: "export" as const,
-    reverse: false,
+    visual: null,
   },
   {
     id: "workspace",
@@ -189,77 +183,68 @@ const features = [
       m.features_workspace_point1(),
       m.features_workspace_point2(),
       m.features_workspace_point3(),
-      m.features_workspace_point4(),
     ],
     visual: "dashboard" as const,
-    reverse: true,
   },
 ];
 ---
 
-<section class="relative overflow-hidden bg-gradient-to-b from-primary-soft/50 to-white pt-28 pb-16 md:pt-32 md:pb-20">
-  <div class="container-page">
-    <div class="mx-auto max-w-3xl text-center" data-animate>
-      <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">
-        {m.features_page_eyebrow()}
-      </p>
-      <h1 class="text-4xl font-bold tracking-tight text-foreground md:text-5xl">
-        {m.features_page_heading()}
-      </h1>
-      <p class="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground md:text-xl">
-        {m.features_page_subtext()}
-      </p>
-    </div>
-  </div>
-</section>
-
-{
-  features.map((feature, i) => (
-    <section
-      id={feature.id}
-      class:list={[i % 2 === 0 ? "section bg-white" : "section-muted"]}
-    >
-      <div class="container-page">
-        <div
-          class:list={[
-            "mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16",
-            feature.reverse && "lg:[&>*:first-child]:order-2",
-          ]}
-        >
-          <div data-animate>
-            <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">
+<PageHeader title={m.features_page_heading()} subtitle={m.features_page_subtext()}>
+  <nav slot="wide" class="mt-8" aria-label={m.features_page_eyebrow()}>
+    <ul class="flex flex-wrap gap-2">
+      {
+        features.map((feature) => (
+          <li>
+            <a
+              href={`#${feature.id}`}
+              class="inline-flex min-h-11 items-center rounded-full bg-white px-4 text-sm font-semibold text-foreground transition-colors hover:text-primary-dark"
+            >
               {feature.eyebrow}
-            </p>
-            <h2 class="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-              {feature.title}
-            </h2>
-            <p class="mt-4 text-lg leading-relaxed text-muted-foreground">
-              {feature.description}
-            </p>
-            <ul class="mt-6 space-y-3">
-              {feature.points.map((point) => (
-                <li class="flex items-start gap-3 text-[15px] text-foreground">
-                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-                    </svg>
-                  </span>
-                  {point}
-                </li>
-              ))}
-            </ul>
-          </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</PageHeader>
 
-          <div class="flex justify-center" data-animate>
-            {feature.visual === "tiers" && <MockTiers />}
-            {feature.visual === "processing" && <MockProcessing />}
-            {feature.visual === "playback" && <MockPlayback />}
-            {feature.visual === "export" && <MockExport />}
-            {feature.visual === "dashboard" && (
-              <MockDashboard variant="list" />
-            )}
-            {feature.visual === "speakers" && (
-              <div class="w-full max-w-sm rounded-2xl border border-border bg-white p-5 shadow-lg shadow-black/5">
+<div class="bg-white py-12 md:py-20">
+  <div class="container-page grid grid-cols-[minmax(0,1fr)] gap-16 md:gap-24">
+    {
+      features.map((feature) =>
+        feature.visual ? (
+          <section
+            id={feature.id}
+            class="grid scroll-mt-28 grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-2 lg:gap-14"
+          >
+            <div data-animate>
+              <h2 class="display-2">{feature.title}</h2>
+              <p class="mt-4 text-lg leading-relaxed text-muted-foreground">
+                {feature.description}
+              </p>
+              <ul class="mt-6 grid gap-3">
+                {feature.points.map((point) => (
+                  <li class="flex items-start gap-3 text-foreground">
+                    <svg class="mt-1 shrink-0 text-primary-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div
+              class="flex justify-center rounded-[1.75rem] bg-mark p-4 sm:p-10"
+              data-animate
+            >
+              {feature.visual === "tiers" && <MockTiers />}
+              {feature.visual === "processing" && <MockProcessing />}
+              {feature.visual === "playback" && <MockPlayback />}
+              {feature.visual === "export" && <MockExport />}
+              {feature.visual === "dashboard" && <MockDashboard variant="list" />}
+              {feature.visual === "speakers" && (
+                <div class="w-full max-w-sm rounded-2xl bg-white p-5">
                 <p class="mb-1 text-xs font-medium text-muted-foreground">
                   {m.features_page_speakers_mock_time()}
                 </p>
@@ -290,36 +275,49 @@ const features = [
                   </div>
                 </div>
               </div>
-            )}
-          </div>
-        </div>
-      </div>
-    </section>
-  ))
-}
+              )}
+            </div>
+          </section>
+        ) : (
+          <section
+            id={feature.id}
+            class="grid scroll-mt-28 grid-cols-[minmax(0,1fr)] gap-x-14 gap-y-8 rounded-[1.75rem] bg-surface p-6 sm:p-8 lg:grid-cols-2 lg:p-12"
+            data-animate
+          >
+            <div>
+              <h2 class="display-2">{feature.title}</h2>
+              <p class="mt-4 text-lg leading-relaxed text-muted-foreground">
+                {feature.description}
+              </p>
+            </div>
+            <ul class="grid content-start gap-3 lg:pt-1">
+              {feature.points.map((point) => (
+                <li class="flex items-start gap-3 text-foreground">
+                  <svg class="mt-1 shrink-0 text-primary-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ),
+      )
+    }
 
-<section class="section bg-white">
-  <div class="container-page">
-    <div
-      class="mx-auto max-w-3xl rounded-2xl border border-border bg-surface px-6 py-10 text-center md:px-12"
-      data-animate
-    >
-      <h2 class="text-2xl font-bold text-foreground md:text-3xl">
-        {m.features_cross_platform_heading()}
-      </h2>
-      <p class="mx-auto mt-3 max-w-xl text-muted-foreground">
+    <section class="rounded-[1.75rem] bg-field p-6 sm:p-8 lg:p-12" data-animate>
+      <h2 class="display-2">{m.features_cross_platform_heading()}</h2>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-foreground">
         {m.features_cross_platform_subtext()}
       </p>
-      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-        <span class="chip-neutral">{m.features_cross_platform_web()}</span>
-        <span class="chip-neutral">{m.features_cross_platform_ios()}</span>
-        <span class="chip-neutral">{m.features_cross_platform_android()}</span>
-      </div>
-	  <a href={localizeHref("/#pricing", { locale: undefined })} class="btn-primary mt-8">
+      <p class="mt-4 font-semibold text-foreground">
+        {m.features_cross_platform_web()} · {m.features_cross_platform_ios()} · {m.features_cross_platform_android()}
+      </p>
+      <a href={localizeHref("/#pricing", { locale: undefined })} class="btn-primary btn-lg mt-6">
         {m.features_cross_platform_cta()}
       </a>
-    </div>
+    </section>
   </div>
-</section>
+</div>
 
 <CTABand />

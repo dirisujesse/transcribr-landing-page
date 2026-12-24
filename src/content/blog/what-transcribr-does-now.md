@@ -6,7 +6,7 @@ tags: ["product", "privacy"]
 ---
 
 Most transcription tools ask you to hand over your recording and trust what
-comes back. Interviews, client calls, medical notes, legal proceedings — all of
+comes back. Interviews, client calls, medical notes, legal proceedings: all of
 it uploaded, processed somewhere, retained for who knows how long.
 
 We think that trade is avoidable. Here is what Transcribr does instead.
@@ -14,7 +14,7 @@ We think that trade is avoidable. Here is what Transcribr does instead.
 ## Your sensitive documents never leave your browser
 
 Private Studio runs entirely on your machine. Redaction, clip editing, format
-conversion, caption work — none of it is uploaded, because none of it needs to
+conversion, caption work: none of it is uploaded, because none of it needs to
 be.
 
 The redactor finds what documents actually leak: names, dates, phone numbers,
@@ -47,7 +47,7 @@ mean.
 
 Your microphone, or a browser tab. That covers calls, recorded talks, webinars
 and anything else playing on screen. Where your browser offers an on-device
-summariser, Live Notes uses it — and tells you plainly when it cannot rather
+summariser, Live Notes uses it, and tells you plainly when it cannot rather
 than quietly producing something worse.
 
 ## Built for long recordings
@@ -67,7 +67,7 @@ else does.
 ---
 
 Transcribr is built by a small team that uses it daily. If something does not
-work the way you expect, tell us — most of what is above exists because
+work the way you expect, tell us. Most of what is above exists because
 somebody did.
 
 [Start transcribing](https://app.transcribr.org)

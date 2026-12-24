@@ -154,11 +154,11 @@
 /* Buttons — app language */
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-dark disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-dark disabled:pointer-events-none disabled:opacity-50;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-border bg-white px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border bg-white px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface disabled:pointer-events-none disabled:opacity-50;
   }
 
   .btn-ghost {
@@ -290,13 +290,15 @@
 }
 
 .prose h1 {
-  @apply mb-2 text-3xl font-bold tracking-tight text-foreground md:text-4xl;
+  @apply mb-2 text-3xl font-extrabold tracking-tight text-foreground md:text-4xl;
 }
 .prose h2 {
-  @apply mb-4 mt-10 text-2xl font-bold text-foreground md:text-3xl;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  @apply mb-3 mt-10 text-2xl font-extrabold tracking-tight text-foreground;
 }
 .prose h3 {
-  @apply mb-3 mt-8 text-xl font-semibold text-foreground md:text-2xl;
+  @apply mb-3 mt-8 text-xl font-bold text-foreground;
 }
 .prose h4 {
   @apply mb-3 mt-6 text-lg font-semibold text-foreground;

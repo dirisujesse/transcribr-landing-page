@@ -13,21 +13,18 @@ const tiers = [
     name: m.mock_tiers_quick(),
     time: m.mock_tiers_quick_time(),
     accuracy: m.mock_tiers_quick_accuracy(),
-    features: ["Basic transcription", "Standard timestamps"],
     highlight: false,
   },
   {
     name: m.mock_tiers_standard(),
     time: m.mock_tiers_standard_time(),
     accuracy: m.mock_tiers_standard_accuracy(),
-    features: ["Enhanced accuracy", "Speaker detection"],
     highlight: true,
   },
   {
     name: m.mock_tiers_premium(),
     time: m.mock_tiers_premium_time(),
     accuracy: m.mock_tiers_premium_accuracy(),
-    features: ["Highest accuracy", "Speaker identification"],
     highlight: false,
   },
 ];
@@ -35,7 +32,7 @@ const tiers = [
 
 <div
   class:list={[
-    "w-full max-w-sm space-y-3 rounded-2xl border border-border bg-white p-4 shadow-lg shadow-black/5",
+    "w-full max-w-sm space-y-3 rounded-2xl bg-white p-4",
     className,
   ]}
 >
@@ -66,11 +63,6 @@ const tiers = [
             <span class="font-medium text-foreground/80">{m.mock_tiers_accuracy()}</span>{" "}
             {tier.accuracy}
           </span>
-        </div>
-        <div class="mt-2 flex flex-wrap gap-1.5">
-          {tier.features.map((f) => (
-            <span class="chip-neutral">{f}</span>
-          ))}
         </div>
       </div>
     ))

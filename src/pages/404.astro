@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import PageHeader from "../components/PageHeader.astro";
 
 /**
  * Cloudflare Pages serves this file, with a 404 status, for any path the build
@@ -10,29 +11,21 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout
-  title="Page not found — Transcribr"
+  title="Page not found | Transcribr"
   description="This page does not exist."
   locale="en"
   canonicalPath="/404/"
   robots="noindex"
   alternates={false}
 >
-  <main class="pt-28 pb-20 md:pt-32">
-    <div class="mx-auto max-w-2xl px-6 text-center">
-      <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">
-        404
-      </p>
-      <h1 class="text-4xl font-bold tracking-tight text-foreground md:text-5xl">
-        This page does not exist
-      </h1>
-      <p class="mt-5 text-lg text-muted-foreground">
-        The link may be old or mistyped. These will get you back on track.
-      </p>
-      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
-        <a href="/en/" class="btn-primary">Go to the homepage</a>
-        <a href="/en/features/" class="btn-secondary">See features</a>
-        <a href="/blog/" class="btn-secondary">Read the blog</a>
-      </div>
+  <PageHeader
+    title="This page does not exist"
+    subtitle="The link may be old or mistyped. These will get you back on track."
+  >
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="/en/" class="btn-primary btn-lg">Go to the homepage</a>
+      <a href="/en/features/" class="btn-secondary btn-lg">See features</a>
+      <a href="/blog/" class="btn-secondary btn-lg">Read the blog</a>
     </div>
-  </main>
+  </PageHeader>
 </Layout>

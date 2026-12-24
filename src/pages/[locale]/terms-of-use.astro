@@ -1,6 +1,7 @@
 ---
 import { locales } from "../../paraglide/runtime.js";
 import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
 import { m } from "../../paraglide/messages.js";
 
 export function getStaticPaths() {
@@ -49,21 +50,14 @@ const sections = [
 ];
 ---
 
-<Layout title={`${m.terms_title()} — Transcribr`} description={`${m.terms_title()} ${m.terms_for()}: ${m.terms_section2_heading()}, ${m.terms_section4_heading()}, ${m.terms_section5_heading()}.`} locale={locale}>
-  <section class="relative overflow-hidden bg-gradient-to-b from-primary-soft/50 to-white pt-28 pb-12 md:pt-32 md:pb-16">
-    <div class="container-page">
-      <div class="mx-auto max-w-3xl text-center" data-animate>
-		<p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">{m.terms_title()}</p>
-		<h1 class="text-4xl font-bold tracking-tight text-foreground md:text-5xl">{m.terms_title()}</h1>
-		<p class="mt-2 text-lg text-muted-foreground">{m.terms_for()}</p>
-		<p class="mt-1 text-sm text-muted-foreground">{m.terms_last_updated()}</p>
-      </div>
-    </div>
-  </section>
+<Layout title={`${m.terms_title()} | Transcribr`} description={`${m.terms_title()} ${m.terms_for()}: ${m.terms_section2_heading()}, ${m.terms_section4_heading()}, ${m.terms_section5_heading()}.`} locale={locale}>
+  <PageHeader title={m.terms_title()} subtitle={m.terms_for()} size="small">
+    <p class="mt-2 text-foreground">{m.terms_last_updated()}</p>
+  </PageHeader>
 
-  <section class="section bg-white pt-4 md:pt-8">
+  <section class="bg-white pb-20 pt-2 md:pb-24 md:pt-6">
     <div class="container-page">
-      <div class="prose mx-auto max-w-3xl">
+      <div class="prose max-w-3xl">
         {sections.map((section) => (
           <div>
             <h2>{section.heading}</h2>

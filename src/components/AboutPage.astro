@@ -2,6 +2,8 @@
 import { m } from "../paraglide/messages.js";
 import { localizeHref } from "../paraglide/runtime.js";
 import CTABand from "./CTABand.astro";
+import PageHeader from "./PageHeader.astro";
+import MarkedTranscript from "./mocks/MarkedTranscript.astro";
 
 const principles = [
   {
@@ -38,84 +40,36 @@ const audiences = [
 ];
 ---
 
-<section
-  class="relative overflow-hidden bg-gradient-to-b from-primary-soft/50 to-white pt-28 pb-16 md:pt-32 md:pb-20"
->
-  <div class="container-page">
-    <div class="mx-auto max-w-3xl text-center" data-animate>
-      <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">
-        {m.about_eyebrow()}
-      </p>
-      <h1 class="text-4xl font-bold tracking-tight text-foreground md:text-5xl">
-        {m.about_heading()}
-      </h1>
-      <p class="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground md:text-xl">
-        {m.about_subtext()}
-      </p>
-    </div>
-  </div>
-</section>
+<PageHeader title={m.about_heading()} subtitle={m.about_subtext()} />
 
 <section class="section bg-white">
-  <div class="container-page">
-    <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
-      <div data-animate>
-        <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">
-          {m.about_mission_label()}
-        </p>
-        <h2 class="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-          {m.about_mission_heading()}
-        </h2>
-        <p class="mt-4 text-lg leading-relaxed text-muted-foreground">
-          {m.about_mission_p1()}
-        </p>
-        <p class="mt-4 text-lg leading-relaxed text-muted-foreground">
-          {m.about_mission_p2()}
-        </p>
-      </div>
-
-      <div
-        class="rounded-2xl border border-border bg-surface p-8 md:p-10"
-        data-animate
-      >
-        <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-white">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 2a3 3 0 00-3 3v6a3 3 0 006 0V5a3 3 0 00-3-3z" />
-            <path d="M19 10v1a7 7 0 01-14 0v-1M12 18v3" />
-          </svg>
-        </div>
-        <blockquote class="text-xl font-semibold leading-snug text-foreground md:text-2xl">
-          "{m.about_quote()}"
-        </blockquote>
-        <p class="mt-4 text-sm text-muted-foreground">
-          {m.about_quote_caption()}
-        </p>
-      </div>
+  <div class="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-14">
+    <div data-animate>
+      <h2 class="display-2">{m.about_mission_heading()}</h2>
+      <p class="mt-4 text-lg leading-relaxed text-muted-foreground">
+        {m.about_mission_p1()}
+      </p>
+      <p class="mt-4 text-lg leading-relaxed text-muted-foreground">
+        {m.about_mission_p2()}
+      </p>
+    </div>
+    <div class="overflow-hidden rounded-[1.75rem] bg-mark p-5 sm:p-10" data-animate>
+      <MarkedTranscript />
     </div>
   </div>
 </section>
 
 <section class="section-muted">
   <div class="container-page">
-    <div class="mx-auto mb-12 max-w-2xl text-center" data-animate>
-      <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">
-        {m.about_principles_label()}
-      </p>
-      <h2 class="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-        {m.about_principles_heading()}
-      </h2>
-    </div>
-
-    <div class="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
+    <h2 class="display-2 max-w-3xl" data-animate>
+      {m.about_principles_heading()}
+    </h2>
+    <div class="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
       {
         principles.map((item) => (
-          <div
-            class="rounded-2xl border border-border bg-white p-6 shadow-sm"
-            data-animate
-          >
-            <div class="mb-4 h-1 w-8 rounded-full bg-primary" />
-            <h3 class="text-lg font-semibold text-foreground">{item.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+          <div data-animate>
+            <h3 class="text-xl font-bold text-foreground">{item.title}</h3>
+            <p class="mt-2 leading-relaxed text-muted-foreground">
               {item.description}
             </p>
           </div>
@@ -127,41 +81,26 @@ const audiences = [
 
 <section class="section bg-white">
   <div class="container-page">
-    <div class="mx-auto mb-12 max-w-2xl text-center" data-animate>
-      <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">
-        {m.about_audience_label()}
-      </p>
-      <h2 class="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-        {m.about_audience_heading()}
-      </h2>
-    </div>
-
-    <div class="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2">
+    <h2 class="display-2 max-w-3xl" data-animate>
+      {m.about_audience_heading()}
+    </h2>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2">
       {
         audiences.map((item) => (
-          <div
-            class="flex gap-4 rounded-2xl border border-border bg-surface/80 p-5"
-            data-animate
-          >
-            <span class="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-              </svg>
-            </span>
-            <div>
-              <h3 class="font-semibold text-foreground">{item.title}</h3>
-              <p class="mt-1 text-sm text-muted-foreground">{item.description}</p>
-            </div>
+          <div class="rounded-[1.75rem] bg-surface p-6 lg:p-8" data-animate>
+            <h3 class="display text-[1.4rem]">{item.title}</h3>
+            <p class="mt-2 leading-relaxed text-muted-foreground">
+              {item.description}
+            </p>
           </div>
         ))
       }
     </div>
-
-    <div class="mt-14 text-center" data-animate>
-      <a href={localizeHref("/features/", { locale: undefined })} class="btn-secondary mr-3">
+    <div class="mt-10 flex flex-wrap gap-3" data-animate>
+      <a href={localizeHref("/features/", { locale: undefined })} class="btn-secondary btn-lg">
         {m.about_explore_features()}
       </a>
-      <a href="/#pricing" class="btn-primary">
+      <a href={localizeHref("/#pricing", { locale: undefined })} class="btn-primary btn-lg">
         {m.about_view_pricing()}
       </a>
     </div>

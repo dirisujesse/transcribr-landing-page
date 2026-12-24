@@ -1,0 +1,37 @@
+---
+/** The warm header every page below the home page opens with. */
+interface Props {
+  title: string;
+  subtitle?: string;
+  size?: "large" | "small";
+}
+
+const { title, subtitle, size = "large" } = Astro.props;
+---
+
+<section class="bg-field pb-12 pt-28 md:pb-16 md:pt-36">
+  <div class="container-page">
+    <div class="max-w-3xl">
+      <slot name="before" />
+      <h1
+        class:list={[
+          "display",
+          size === "large"
+            ? "text-[clamp(2rem,9vw,2.5rem)] sm:text-[clamp(2.5rem,4.7vw,3.5rem)]"
+            : "text-[clamp(1.9rem,8vw,2.25rem)] sm:text-[clamp(2.25rem,4vw,3rem)]",
+        ]}
+      >
+        {title}
+      </h1>
+      {
+        subtitle && (
+          <p class="mt-5 max-w-2xl text-lg leading-relaxed text-foreground md:text-xl">
+            {subtitle}
+          </p>
+        )
+      }
+      <slot />
+    </div>
+    <slot name="wide" />
+  </div>
+</section>
