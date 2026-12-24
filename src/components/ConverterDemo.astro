@@ -587,13 +587,15 @@ import { m } from "../paraglide/messages.js";
         const l = await load();
         const input_ = new l.Input({ source: new l.BlobSource(file), formats: l.ALL_FORMATS });
 
-        const track = await input_.getPrimaryAudioTrack();
-        if (!track) throw new Error("no-audio");
+        // Not named `track`: that would shadow the analytics function, and the
+        // call after a finished conversion would throw.
+        const audioTrack = await input_.getPrimaryAudioTrack();
+        if (!audioTrack) throw new Error("no-audio");
 
         // lamejs accepts MPEG-1 rates only, so anything else has to be resampled
         // on the way out or MP3 — the default target — is refused outright.
         const outputSampleRate =
-          chosen.codec === "mp3" ? mp3CompatibleSampleRate(track.sampleRate) : undefined;
+          chosen.codec === "mp3" ? mp3CompatibleSampleRate(audioTrack.sampleRate) : undefined;
 
         const out = new l.Output({ format: chosen.make(l), target: new l.BufferTarget() });
         const conversion = await l.Conversion.init({
