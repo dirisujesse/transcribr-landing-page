@@ -1,0 +1,55 @@
+---
+import { m } from "../../paraglide/messages.js";
+
+/**
+ * A sample transcript with corrections written on it, for the first screen.
+ *
+ * The people and the recording are invented. It shows corrections, not who
+ * makes them: human transcription is not on sale yet.
+ */
+const lines = [
+  { time: "0:00", who: m.hero_sample_speaker1(), text: m.hero_sample_line1() },
+  {
+    time: "0:14",
+    who: m.hero_sample_speaker2(),
+    text: m.hero_sample_line2_before(),
+    wrong: m.hero_sample_line2_wrong(),
+    right: m.hero_sample_line2_right(),
+    after: m.hero_sample_line2_after(),
+  },
+  { time: "0:28", who: m.hero_sample_speaker1(), text: m.hero_sample_line3() },
+  {
+    time: "0:42",
+    who: m.hero_sample_speaker2(),
+    text: m.hero_sample_line4_before(),
+    wrong: m.hero_sample_line4_wrong(),
+    right: m.hero_sample_line4_right(),
+    after: m.hero_sample_line4_after(),
+  },
+];
+---
+
+<figure
+  class="rounded-md bg-white px-4 pb-6 pt-4 text-left sm:rotate-[1.4deg] sm:px-6"
+>
+  <figcaption class="flex flex-wrap justify-between gap-x-4 px-1 pb-2">
+    <span class="font-bold text-foreground">{m.hero_sample_title()}</span>
+    <span class="text-sm text-muted-foreground">{m.hero_sample_note()}</span>
+  </figcaption>
+  {
+    lines.map((line) => (
+      <div class="px-1 py-2.5">
+        <p class="flex justify-between gap-4">
+          <span class="font-extrabold text-foreground">{line.who}</span>
+          <span class="text-sm tabular-nums text-muted-foreground">{line.time}</span>
+        </p>
+        <p class="leading-relaxed text-foreground">
+          {line.text}{line.wrong && (<><del class="marked-out">{line.wrong}</del>{" "}<ins class="marked-in">{line.right}</ins></>)}{line.after}
+        </p>
+      </div>
+    ))
+  }
+  <p class="handwritten mt-1 origin-left -rotate-2 px-1 text-[1.7rem]">
+    {m.hero_sample_hand()}
+  </p>
+</figure>

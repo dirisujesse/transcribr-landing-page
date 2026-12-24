@@ -19,16 +19,9 @@ const points = [
 
 <section class="section-muted" id="privacy">
   <div class="container-page">
-    <div class="mx-auto grid max-w-5xl gap-10 md:grid-cols-2 md:items-center">
+    <div class="grid gap-10 md:grid-cols-2 md:items-center lg:gap-14">
       <div data-animate>
-        <p
-          class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary"
-        >
-          {m.privacy_eyebrow()}
-        </p>
-        <h2
-          class="text-3xl font-bold tracking-tight text-balance text-foreground md:text-4xl"
-        >
+        <h2 class="display-2">
           {m.privacy_heading()}
         </h2>
         <p class="mt-4 text-lg leading-relaxed text-muted-foreground">
@@ -36,14 +29,14 @@ const points = [
         </p>
       </div>
 
-      <ul class="grid gap-3" data-animate>
+      <ul class="grid gap-5" data-animate>
         {
           points.map((point) => (
-            <li class="flex items-start gap-3 rounded-2xl border border-border bg-white p-4 shadow-sm">
-              <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+            <li class="flex items-start gap-3">
+              <span class="mt-1 shrink-0 text-primary-dark">
                 <svg
-                  width="14"
-                  height="14"
+                  width="20"
+                  height="20"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -55,7 +48,7 @@ const points = [
                   <path d="M20 6 9 17l-5-5" />
                 </svg>
               </span>
-              <span class="text-sm leading-relaxed text-foreground">
+              <span class="text-lg leading-relaxed text-foreground">
                 {point}
               </span>
             </li>

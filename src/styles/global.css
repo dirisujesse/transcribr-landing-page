@@ -11,6 +11,8 @@
  * their own name.
  */
 @import "@fontsource-variable/figtree";
+/* The editor's handwriting: corrections and margin notes only, never controls. */
+@import "@fontsource-variable/caveat";
 @import "tailwindcss";
 
 @custom-variant dark (&:is(.dark *));
@@ -20,10 +22,10 @@
 
   /* Surfaces */
   --background: #ffffff;
-  --foreground: #1a1d26;
+  --foreground: #17151f;
   --card: #ffffff;
-  --card-foreground: #1a1d26;
-  --surface: #f7f8fa;
+  --card-foreground: #17151f;
+  --surface: #f5f4fb;
   --surface-elevated: #ffffff;
 
   /* Brand — app purple */
@@ -32,14 +34,19 @@
   --primary-dark: #4a3fd4;
   --primary-soft: #eeedfc;
 
+  /* Marked up: warm paper, highlighter and a red pen */
+  --field: #ffdcc2;
+  --mark: #dcd8ff;
+  --pen: #b3261e;
+
   /* Neutrals */
-  --secondary: #f7f8fa;
+  --secondary: #f5f4fb;
   --secondary-foreground: #2d3340;
-  --muted: #f7f8fa;
-  --muted-foreground: #6b7280;
+  --muted: #f5f4fb;
+  --muted-foreground: #575366;
   --accent: #eeedfc;
   --accent-foreground: #3d3680;
-  --border: #e8eaf0;
+  --border: #d9d5e6;
   --input: #ffffff;
   --ring: #5b4fe8;
 
@@ -68,6 +75,9 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-dark: var(--primary-dark);
   --color-primary-soft: var(--primary-soft);
+  --color-field: var(--field);
+  --color-mark: var(--mark);
+  --color-pen: var(--pen);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -92,6 +102,7 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-pill: var(--radius-pill);
   --font-sans: "Figtree Variable", "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat Variable", "Caveat", "Segoe Print", cursive;
 }
 
 @layer base {
@@ -113,6 +124,10 @@
 
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  section.bg-primary :focus-visible {
+    outline-color: #fff;
   }
 }
 
@@ -169,6 +184,58 @@
 
   .chip-neutral {
     @apply inline-flex items-center gap-1 rounded-full bg-surface px-2.5 py-0.5 text-xs font-medium text-muted-foreground;
+  }
+
+  /* Headings, set heavy and tight */
+  .display,
+  .display-2 {
+    @apply font-extrabold text-foreground;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  .display-2 {
+    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  }
+
+  /* The red pen */
+  .circled {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    margin-inline: 0.1em;
+  }
+
+  .circled svg {
+    position: absolute;
+    inset: -10% -7% auto;
+    width: 114%;
+    height: 122%;
+    overflow: visible;
+    color: var(--pen);
+    pointer-events: none;
+  }
+
+  .handwritten {
+    font-family: var(--font-hand);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--pen);
+  }
+
+  .marked-out {
+    color: var(--pen);
+    text-decoration-thickness: 3px;
+  }
+
+  .marked-in {
+    display: inline-block;
+    margin-right: 0.12em;
+    font: 700 1.65em/1 var(--font-hand);
+    color: var(--pen);
+    text-decoration: none;
   }
 
   /* Section helpers */

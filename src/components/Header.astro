@@ -46,7 +46,7 @@ const closeMenuLabel = m.nav_close_menu();
 ---
 
 <header
-  class="fixed top-0 z-50 w-full border-b border-border/80 bg-background/80 backdrop-blur-md"
+  class="fixed top-0 z-50 w-full border-b border-border bg-background"
 >
   <div class="container mx-auto px-4 lg:px-6">
     <div class="flex h-16 items-center justify-between gap-4">
@@ -72,20 +72,20 @@ const closeMenuLabel = m.nav_close_menu();
 
         <a
           href="https://app.transcribr.org/auth" data-analytics-placement="header"
-          class="btn-ghost hidden h-9 sm:inline-flex"
+          class="btn-ghost hidden h-11 sm:inline-flex"
         >
           {m.nav_sign_in()}
         </a>
         <a
           href="https://app.transcribr.org/auth" data-analytics-placement="header"
-          class="btn-primary h-9 px-4 text-sm sm:px-5"
+          class="btn-primary h-11 px-4 text-sm sm:px-5"
         >
           {m.nav_get_started()}
         </a>
 
         <button
           type="button"
-          class="inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground transition-colors hover:bg-surface md:hidden"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-colors hover:bg-surface md:hidden"
           aria-label={m.nav_open_menu()}
           aria-expanded="false"
           aria-controls="mobile-nav"

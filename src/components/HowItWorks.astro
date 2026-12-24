@@ -3,33 +3,27 @@ import { m } from "../paraglide/messages.js";
 
 const steps = [
   {
-    step: "01",
+    step: "1",
     title: m.howitworks_step1_title(),
     description: m.howitworks_step1_desc(),
-    icon: "upload",
   },
   {
-    step: "02",
+    step: "2",
     title: m.howitworks_step2_title(),
     description: m.howitworks_step2_desc(),
-    icon: "process",
   },
   {
-    step: "03",
+    step: "3",
     title: m.howitworks_step3_title(),
     description: m.howitworks_step3_desc(),
-    icon: "export",
   },
 ];
 ---
 
-<section class="section bg-white" id="how-it-works">
+<section class="section border-t border-border bg-white" id="how-it-works">
   <div class="container-page">
-    <div class="mx-auto mb-14 max-w-2xl text-center" data-animate>
-      <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">
-        {m.howitworks_label()}
-      </p>
-      <h2 class="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+    <div class="mb-10 max-w-3xl" data-animate>
+      <h2 class="display-2">
         {m.howitworks_heading()}
       </h2>
       <p class="mt-4 text-lg text-muted-foreground">
@@ -37,39 +31,18 @@ const steps = [
       </p>
     </div>
 
-    <ol class="grid gap-6 md:grid-cols-3 md:gap-8">
+    <ol class="grid gap-x-10 gap-y-8 md:grid-cols-3">
       {
         steps.map((item) => (
-          <li
-            class="relative rounded-2xl border border-border bg-white p-6 shadow-sm transition-shadow hover:shadow-md md:p-8"
-            data-animate
-          >
-            <div class="mb-5 flex items-center justify-between">
-              <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-soft text-primary">
-                {item.icon === "upload" && (
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                    <path d="M12 16V4M12 4l-4 4M12 4l4 4" />
-                    <path d="M4 14v4a2 2 0 002 2h12a2 2 0 002-2v-4" />
-                  </svg>
-                )}
-                {item.icon === "process" && (
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                    <path d="M12 2a3 3 0 00-3 3v6a3 3 0 006 0V5a3 3 0 00-3-3z" />
-                    <path d="M19 10v1a7 7 0 01-14 0v-1" />
-                    <path d="M12 18v3" />
-                  </svg>
-                )}
-                {item.icon === "export" && (
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
-                    <path d="M14 2v6h6M8 13h8M8 17h5" />
-                  </svg>
-                )}
-              </span>
-              <span class="text-sm font-bold text-primary/40">{item.step}</span>
-            </div>
-            <h3 class="text-xl font-semibold text-foreground">{item.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted-foreground md:text-[15px]">
+          <li data-animate>
+            <span
+              class="block text-[2.5rem] font-extrabold leading-none tracking-[-0.03em] text-primary-dark"
+              aria-hidden="true"
+            >
+              {item.step}
+            </span>
+            <h3 class="mt-4 text-xl font-bold text-foreground">{item.title}</h3>
+            <p class="mt-2 leading-relaxed text-muted-foreground">
               {item.description}
             </p>
           </li>

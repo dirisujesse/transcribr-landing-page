@@ -4,32 +4,21 @@ import { localizeHref } from "../paraglide/runtime.js";
 import AppStoreButtons from "./AppStoreButtons.astro";
 ---
 
-<section class="section relative overflow-hidden bg-primary">
-  <div
-    class="pointer-events-none absolute -left-20 top-0 h-64 w-64 rounded-full bg-white/10 blur-3xl"
-    aria-hidden="true"
-  >
-  </div>
-  <div
-    class="pointer-events-none absolute -right-16 bottom-0 h-72 w-72 rounded-full bg-white/10 blur-3xl"
-    aria-hidden="true"
-  >
-  </div>
-
-  <div class="container-page relative z-10">
-    <div class="mx-auto max-w-2xl text-center" data-animate>
-      <h2 class="text-3xl font-bold tracking-tight text-white md:text-4xl">
+<section class="section bg-primary">
+  <div class="container-page">
+    <div class="max-w-3xl" data-animate>
+      <h2 class="display-2 text-white">
         {m.cta_heading()}
       </h2>
-      <p class="mt-4 text-lg text-white/80">
+      <p class="mt-4 text-lg text-white">
         {m.cta_subtext()}
       </p>
-      <div class="mt-8 flex justify-center">
-        <AppStoreButtons theme="on-primary" placement="cta_band" />
+      <div class="mt-8">
+        <AppStoreButtons align="start" theme="on-primary" placement="cta_band" />
       </div>
       <a
         href={localizeHref("/#pricing", { locale: undefined })}
-        class="mt-5 inline-flex text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 transition hover:decoration-white"
+        class="mt-3 inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-4"
       >
         {m.cta_plans()}
       </a>

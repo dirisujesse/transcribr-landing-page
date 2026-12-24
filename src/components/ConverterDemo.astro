@@ -16,12 +16,9 @@ import { m } from "../paraglide/messages.js";
 ---
 
 <section class="section" id="try">
-  <div class="container-page">
-    <div class="mx-auto max-w-3xl text-center" data-animate>
-      <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">
-        {m.demo_eyebrow()}
-      </p>
-      <h2 class="text-3xl font-bold tracking-tight text-balance text-foreground md:text-4xl">
+  <div class="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+    <div data-animate>
+      <h2 class="display-2">
         {m.demo_heading()}
       </h2>
       <p class="mt-4 text-lg leading-relaxed text-muted-foreground">
@@ -30,7 +27,7 @@ import { m } from "../paraglide/messages.js";
     </div>
 
     <div
-      class="mx-auto mt-10 max-w-xl rounded-3xl border border-border bg-white p-6 shadow-sm"
+      class="rounded-[1.75rem] bg-surface p-4 sm:p-6"
       data-animate
       data-demo
       data-msg-failed={m.demo_failed()}
@@ -55,7 +52,7 @@ import { m } from "../paraglide/messages.js";
         <button
           type="button"
           data-demo-pick
-          class="flex w-full flex-col items-center gap-2 rounded-2xl border border-dashed border-border p-8 text-center transition hover:border-primary"
+          class="flex w-full flex-col items-center gap-2 rounded-[1.25rem] border border-dashed border-muted-foreground bg-white p-8 text-center transition hover:border-primary"
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="text-muted-foreground" aria-hidden="true">
             <path d="M12 3v12M7 8l5-5 5 5M5 21h14"></path>
@@ -71,7 +68,7 @@ import { m } from "../paraglide/messages.js";
         <button
           type="button"
           data-demo-sample
-          class="mt-3 w-full text-center text-sm text-primary underline-offset-4 hover:underline"
+          class="mt-2 min-h-11 w-full text-center font-medium text-primary-dark underline underline-offset-4"
         >
           {m.demo_sample()}
         </button>
@@ -81,7 +78,7 @@ import { m } from "../paraglide/messages.js";
         <button
           type="button"
           data-demo-go
-          class="btn-primary mt-4 w-full justify-center disabled:cursor-not-allowed disabled:opacity-50"
+          class="btn-primary mt-4 min-h-12 w-full justify-center text-base font-semibold disabled:cursor-not-allowed disabled:opacity-50"
           disabled
         >
           {m.demo_go()}

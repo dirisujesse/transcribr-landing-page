@@ -1,55 +1,45 @@
 ---
 import { m } from "../paraglide/messages.js";
 import AppStoreButtons from "./AppStoreButtons.astro";
-import MockDashboard from "./mocks/MockDashboard.astro";
+import MarkedTranscript from "./mocks/MarkedTranscript.astro";
 ---
 
-<section
-  class="relative overflow-hidden bg-gradient-to-br from-primary-soft/40 via-white to-surface pt-24 pb-16 md:pt-28 md:pb-24"
->
-  <div class="container mx-auto px-4 lg:px-6">
-    <div
-      class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16"
-    >
-      <div class="text-center lg:text-left" data-animate>
-        <div
-          class="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white px-3 py-1 text-xs font-medium text-primary shadow-sm"
-        >
-          <span class="h-1.5 w-1.5 rounded-full bg-success"></span>
-          {m.hero_badge()}
-        </div>
+<section class="overflow-hidden bg-field pb-16 pt-28 md:pb-24 md:pt-36">
+  <div
+    class="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-14"
+  >
+    <div data-animate>
+      <h1 class="display text-[clamp(1.9rem,10vw,2.35rem)] sm:text-[clamp(2.35rem,4.7vw,3.7rem)]">
+        {m.hero_headline_part1()}{" "}
+        <span class="circled">
+          {m.hero_headline_accent()}<svg
+            viewBox="0 0 200 60"
+            preserveAspectRatio="none"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3.5"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path
+              vector-effect="non-scaling-stroke"
+              d="M42 10C90-2 190 2 196 28c5 24-88 31-140 28C16 54-2 42 5 27 12 11 70 3 128 6"
+            ></path>
+          </svg>
+        </span>
+      </h1>
 
-        <h1
-          class="text-4xl font-bold leading-[1.1] tracking-tight text-foreground md:text-5xl lg:text-6xl"
-        >
-          {m.hero_headline_part1()}
-          <span class="text-primary"> {m.hero_headline_accent()}</span>
-        </h1>
+      <p class="mt-7 max-w-xl text-lg leading-relaxed text-foreground md:text-xl">
+        {m.hero_subtitle()}
+      </p>
 
-        <p
-          class="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl lg:mx-0"
-        >
-          {m.hero_subtitle()}
-        </p>
-
-        <div class="mt-8 flex flex-col items-center gap-4 lg:items-start">
-          <AppStoreButtons align="start" placement="hero" />
-        </div>
+      <div class="mt-8">
+        <AppStoreButtons align="start" placement="hero" theme="on-field" />
       </div>
+    </div>
 
-      <div class="relative flex justify-center lg:justify-end" data-animate>
-        <div
-          class="pointer-events-none absolute -right-8 top-1/4 h-64 w-64 rounded-full bg-primary/15 blur-3xl"
-          aria-hidden="true"
-        >
-        </div>
-        <div
-          class="pointer-events-none absolute -left-4 bottom-8 h-40 w-40 rounded-full bg-primary/10 blur-2xl"
-          aria-hidden="true"
-        >
-        </div>
-        <MockDashboard variant="list" class="relative z-10" />
-      </div>
+    <div data-animate>
+      <MarkedTranscript />
     </div>
   </div>
 </section>

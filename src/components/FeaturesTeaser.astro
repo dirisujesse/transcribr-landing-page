@@ -7,7 +7,7 @@ import { localizeHref } from "../paraglide/runtime.js";
  *
  * Ten flat cards read as a catalogue and give no sense of what the product is
  * for. Three outcomes give the list a spine, and put the browser-only tools in
- * a group of their own rather than buried at the end of a long grid.
+ * a group of their own. Nothing that reaches our servers belongs in that group.
  */
 const groups = [
   {
@@ -35,7 +35,6 @@ const groups = [
     title: m.features_group_3(),
     description: m.features_group_3_desc(),
     items: [
-      { title: m.features_teaser_9_title(), description: m.features_teaser_9_desc() },
       { title: m.features_teaser_10_title(), description: m.features_teaser_10_desc() },
       { title: m.features_teaser_11_title(), description: m.features_teaser_11_desc() },
       { title: m.features_teaser_12_title(), description: m.features_teaser_12_desc() },
@@ -44,24 +43,21 @@ const groups = [
 ];
 ---
 
-<section class="section-muted" id="features-teaser">
+<section class="section border-t border-border bg-white" id="features-teaser">
   <div class="container-page">
     <div
-      class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 md:flex-row md:items-end"
+      class="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end"
       data-animate
     >
-      <div class="max-w-xl">
-        <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">
-          {m.features_label()}
-        </p>
-        <h2 class="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+      <div class="max-w-2xl">
+        <h2 class="display-2">
           {m.features_heading()}
         </h2>
         <p class="mt-4 text-lg text-muted-foreground">
           {m.features_subtext()}
         </p>
       </div>
-      <a href={localizeHref("/features/", { locale: undefined })} class="btn-primary shrink-0">
+      <a href={localizeHref("/features/", { locale: undefined })} class="btn-secondary min-h-11 shrink-0">
         {m.features_explore_all()}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M5 12h14M13 6l6 6-6 6"></path>
@@ -69,27 +65,27 @@ const groups = [
       </a>
     </div>
 
-    <div class="mt-12 space-y-10">
+    <div class="mt-10 grid gap-4">
       {
         groups.map((group) => (
-          <div data-animate>
-            <div class="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-3">
-              <h3 class="text-xl font-bold tracking-tight text-foreground">
-                {group.title}
-              </h3>
-              <p class="text-sm text-muted-foreground">{group.description}</p>
+          <div
+            class="grid gap-x-10 gap-y-6 rounded-[1.75rem] bg-surface p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] lg:p-10"
+            data-animate
+          >
+            <div>
+              <h3 class="display text-[1.6rem]">{group.title}</h3>
+              <p class="mt-3 text-muted-foreground">{group.description}</p>
             </div>
-            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <ul class="grid gap-x-10 gap-y-6 sm:grid-cols-2">
               {group.items.map((item) => (
-                <div class="rounded-2xl border border-border bg-white p-5 shadow-sm">
-                  <div class="mb-3 h-1 w-8 rounded-full bg-primary" />
-                  <h4 class="font-semibold text-foreground">{item.title}</h4>
-                  <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+                <li>
+                  <h4 class="font-bold text-foreground">{item.title}</h4>
+                  <p class="mt-1 text-[0.9375rem] leading-relaxed text-muted-foreground">
                     {item.description}
                   </p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         ))
       }
