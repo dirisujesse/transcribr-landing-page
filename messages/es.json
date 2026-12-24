@@ -222,7 +222,7 @@
   "faq_q3_q": "¿Qué idiomas son compatibles?",
   "faq_q3_a": "Transcribr admite una amplia gama de idiomas, incluidos inglés, español, francés, alemán, italiano, portugués, holandés, ruso, chino, japonés, coreano, árabe y muchos más. La detección de idioma es automática, o puedes especificar un idioma para mejorar la precisión.",
   "faq_q4_q": "¿Qué tan precisa es la transcripción de Transcribr?",
-  "faq_q4_a": "Buscamos una precisión líder en la industria en audios claros, a menudo del 95 al 99% según el nivel y las condiciones. Los resultados varían según la calidad del audio, el ruido de fondo, los acentos y la terminología técnica. Los modos Premium priorizan la precisión; Rápido está diseñado para la velocidad.",
+  "faq_q4_a": "Una voz clara grabada cerca del micrófono da los mejores resultados. El ruido de fondo, los acentos marcados, las voces que se solapan y los términos técnicos provocan más errores, así que comprueba lo importante con la grabación. Los modos Premium priorizan la precisión; Rápido está diseñado para la velocidad.",
   "faq_q5_q": "¿Cuál es la diferencia entre Rápida, Estándar y Premium?",
   "faq_q5_a": "Rápida prioriza el tiempo de entrega para borradores y notas preliminares. Estándar equilibra velocidad y precisión para la mayoría de las reuniones. Premium añade una mayor precisión y una identificación de interlocutores más sólida cuando cada palabra y etiqueta importa.",
   "faq_q6_q": "¿Puedo editar las transcripciones y renombrar a los interlocutores?",

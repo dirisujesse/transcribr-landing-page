@@ -222,7 +222,7 @@
   "faq_q3_q": "Quelles langues sont prises en charge ?",
   "faq_q3_a": "Transcribr prend en charge un large éventail de langues, dont le français, l'anglais, l'espagnol, l'allemand, l'italien, le portugais, le néerlandais, le russe, le chinois, le japonais, le coréen, l'arabe et bien d'autres. La détection est automatique, mais vous pouvez aussi spécifier la langue pour une meilleure précision.",
   "faq_q4_q": "Quelle est la précision de la transcription de Transcribr ?",
-  "faq_q4_a": "Nous visons une précision de premier plan sur les audios de bonne qualité — souvent entre 95 % et 99 % selon le niveau et les conditions. Les résultats varient selon la qualité de l'audio, le bruit de fond, les accents et le vocabulaire technique. Les modes Premium privilégient la précision, tandis que le mode Rapide est axé sur la vitesse.",
+  "faq_q4_a": "Une parole claire, enregistrée près du micro, donne les meilleurs résultats. Le bruit de fond, les accents marqués, les voix qui se chevauchent et le vocabulaire technique entraînent davantage d'erreurs : vérifiez donc les passages importants avec l'enregistrement. Les modes Premium privilégient la précision, tandis que le mode Rapide est axé sur la vitesse.",
   "faq_q5_q": "Quelle est la différence entre Rapide, Standard et Premium ?",
   "faq_q5_a": "Le mode Rapide privilégie le délai d'exécution pour les brouillons et les notes rapides. Le mode Standard offre un équilibre pour la plupart des réunions. Le mode Premium offre une précision maximale et une meilleure identification des locuteurs lorsque chaque détail compte.",
   "faq_q6_q": "Puis-je modifier les transcriptions et renommer les locuteurs ?",

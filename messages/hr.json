@@ -222,7 +222,7 @@
   "faq_q3_q": "Koji su jezici podržani?",
   "faq_q3_a": "Transcribr podržava širok skup jezika uključujući hrvatski, engleski, španjolski, francuski, njemački, talijanski, portugalski, nizozemski, ruski, kineski, japanski, korejski, arapski i mnoge druge. Otkrivanje jezika je automatsko, a možete i ručno odrediti jezik za bolju točnost.",
   "faq_q4_q": "Koliko je točna transkripcija Transcribra?",
-  "faq_q4_a": "Cilj nam je vodeća točnost u industriji na čistom zvuku — često 95-99% ovisno o razini i uvjetima. Rezultati variraju ovisno o kvaliteti zvuka, pozadinskoj buci, naglascima i tehničkoj terminologiji. Premium načini daju prioritet točnosti; Brzi je napravljen za brzinu.",
+  "faq_q4_a": "Jasan govor snimljen blizu mikrofona daje najbolje rezultate. Pozadinska buka, jaki naglasci, istovremeni govor više osoba i stručni izrazi uzrokuju više pogrešaka, stoga važne dijelove provjerite uz snimku. Premium načini daju prioritet točnosti; Brzi je napravljen za brzinu.",
   "faq_q5_q": "Koja je razlika između Brze, Standardne i Premium?",
   "faq_q5_a": "Brza daje prioritet vremenu obrade za nacrte i grube bilješke. Standardna uravnotežuje brzinu i točnost za većinu sastanaka. Premium dodaje veću točnost i jaču identifikaciju govornika kada je svaka riječ i oznaka govornika važna.",
   "faq_q6_q": "Mogu li uređivati transkripte i preimenovati govornike?",

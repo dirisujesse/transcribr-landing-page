@@ -222,7 +222,7 @@
   "faq_q3_q": "What languages are supported?",
   "faq_q3_a": "Transcribr supports a wide set of languages including English, Spanish, French, German, Italian, Portuguese, Dutch, Russian, Chinese, Japanese, Korean, Arabic, and many more. Language detection is automatic, or you can specify a language for better accuracy.",
   "faq_q4_q": "How accurate is Transcribr's transcription?",
-  "faq_q4_a": "We aim for industry-leading accuracy on clear audio — often 95–99% depending on tier and conditions. Results vary with audio quality, background noise, accents, and technical terminology. Premium modes prioritize accuracy; Quick is built for speed.",
+  "faq_q4_a": "Clear speech recorded close to the microphone gives the best results. Background noise, strong accents, people talking over each other and technical terms all lead to more mistakes, so check anything important against the recording. Premium modes put accuracy first; Quick is built for speed.",
   "faq_q5_q": "What's the difference between Quick, Standard, and Premium?",
   "faq_q5_a": "Quick prioritizes turnaround for drafts and rough notes. Standard balances speed and accuracy for most meetings. Premium adds higher accuracy and stronger speaker identification when every word and speaker label matters.",
   "faq_q6_q": "Can I edit transcripts and rename speakers?",

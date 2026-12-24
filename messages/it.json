@@ -222,7 +222,7 @@
   "faq_q3_q": "Quali lingue sono supportate?",
   "faq_q3_a": "Transcribr supporta una vasta gamma di lingue tra cui italiano, inglese, spagnolo, francese, tedesco, portoghese, olandese, russo, cinese, giapponese, coreano, arabo e molte altre. Il rilevamento della lingua è automatico, oppure puoi specificare una lingua per una migliore accuratezza.",
   "faq_q4_q": "Quanto è accurata la trascrizione di Transcribr?",
-  "faq_q4_a": "Puntiamo a una precisione leader del settore su file audio chiari — spesso del 95-99% a seconda del livello e delle condizioni. I risultati variano in base alla qualità dell'audio, al rumore di fondo, agli accenti e alla terminologia tecnica. I livelli Premium danno priorità alla precisione; Veloce è studiato per la velocità.",
+  "faq_q4_a": "Una voce chiara registrata vicino al microfono dà i risultati migliori. Rumore di fondo, accenti marcati, voci sovrapposte e termini tecnici causano più errori, quindi verifica i passaggi importanti con la registrazione. I livelli Premium danno priorità alla precisione; Veloce è studiato per la velocità.",
   "faq_q5_q": "Qual è la differenza tra Veloce, Standard e Premium?",
   "faq_q5_a": "Veloce privilegia i tempi di consegna per bozze e note rapide. Standard bilancia velocità e precisione per la maggior parte delle riunioni. Premium offre un'accuratezza superiore e un'identificazione dei parlanti più accurata quando ogni parola è importante.",
   "faq_q6_q": "Posso modificare le trascrizioni e rinominare i parlanti?",
