@@ -126,13 +126,13 @@
     animation: none !important;
   }
 
-  html.js [data-animate] {
+  .reveal-pending {
     opacity: 1 !important;
   }
 }
 
-/* If JS is active, hide animated elements initially so they fade up smoothly */
-html.js [data-animate] {
+/* Set by the script in Layout.astro, only on content below the first screen */
+.reveal-pending {
   opacity: 0;
 }
 

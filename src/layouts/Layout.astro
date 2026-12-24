@@ -148,7 +148,7 @@ const ogLocales: Record<string, string> = {
         "Reviewable redaction that accepts or rejects each detected match",
         "Encrypted note and recording backups to a local file or to opt-in cloud storage",
         "Client-side AES-GCM encryption with a passphrase that never leaves the device",
-        "Export to SRT, VTT, PDF, TXT and CSV"
+        "Export to Word, SRT, VTT, PDF, TXT and CSV"
       ]
     })} />
 
@@ -272,13 +272,20 @@ const ogLocales: Record<string, string> = {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("animate-fade-up");
+            observer.unobserve(entry.target);
           }
         });
       }, observerOptions);
 
       document.addEventListener("DOMContentLoaded", () => {
         const elements = document.querySelectorAll("[data-animate]");
-        elements.forEach((el) => observer.observe(el));
+        elements.forEach((el) => {
+          // Anything already on screen stays visible. Only hide what the reader
+          // has not reached yet, so text never waits for this script.
+          if (el.getBoundingClientRect().top < window.innerHeight) return;
+          el.classList.add("reveal-pending");
+          observer.observe(el);
+        });
       });
     </script>
   </body>
